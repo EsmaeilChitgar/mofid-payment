@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: mofid-payment
+  datasource:
+    # In memory H2 keeps the demo free of any infrastructure. The schema is created on startup.
+    url: jdbc:h2:mem:balance;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;LOCK_TIMEOUT=10000
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    # The persistence context must not stay open across the request, the service reads the
+    # balances inside its own transactions.
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8080
